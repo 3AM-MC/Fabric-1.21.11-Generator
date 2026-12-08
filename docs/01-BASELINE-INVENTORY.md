@@ -19,10 +19,11 @@ evaluate future upgrades.
 | Fabric Loom | 1.19 (remap variant) |
 | Gradle | 9.9.2 |
 | Mappings | Mojang official mappings, named development namespace |
-| MCreator plugin API | `supportedversions: [202600348716, 202600399999]` |
+| MCreator plugin API | `supportedversions: [202600348716, 202600344621, 2026003]` |
 
-The API range starts at the MCreator 2026.3 release build and covers later 2026.3 patch builds. The
-2026.3 EAP API build `202600344621` is no longer accepted.
+The exact build IDs keep the data-standard 2026.3.48716 release and 2026.3 EAP build
+`202600344621` compatible. MCreator matches the major API `2026003` for every non-snapshot 2026.3
+patch release, including the load-tested 2026.3.49611. Snapshot builds require an exact build ID.
 
 ## 3. Source trees
 

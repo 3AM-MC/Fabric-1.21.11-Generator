@@ -74,8 +74,13 @@ tasks.register("checkPluginResources") {
             fatal("plugin.json info.version '${json.info?.version}' != gradle.properties pluginVersion '${pluginVersion}'")
         }
         def supported = (json.supportedversions ?: []).collect { it as long }
-        if (!supported.contains(mcreatorApiVersion)) {
-            fatal("plugin.json supportedversions ${supported} does not include ${mcreatorApiVersion} (MCreator ${mcreatorVersion})")
+        def mcreatorVersionParts = mcreatorVersion.split("\\.")
+        def mcreatorMajorApi = mcreatorVersionParts[0].toLong() * 1000L + mcreatorVersionParts[1].toLong()
+        if (!supported.contains(mcreatorApiVersion) && !supported.contains(mcreatorMajorApi)) {
+            fatal("plugin.json supportedversions ${supported} does not include ${mcreatorApiVersion} or ${mcreatorMajorApi} (MCreator ${mcreatorVersion})")
+        }
+        if (!supported.contains(mcreatorMajorApi)) {
+            fatal("plugin.json supportedversions ${supported} must include ${mcreatorMajorApi} so all ${mcreatorVersion} patch releases load the plugin")
         }
         def expectedName = "Minecraft Fabric ${mcVersion} Generator"
         if (json.info?.name != expectedName) {

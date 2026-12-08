@@ -3,8 +3,8 @@
 ## 1. Scope
 
 Validation covers the generator resources, template parsing, template references, archive structure
-and packaging for Minecraft 1.21.11 with Fabric Loader 0.20.1, Fabric API 0.141.6 and MCreator 2026.3
-release (build 48716).
+and packaging for Minecraft 1.21.11 with Fabric Loader 0.20.1, Fabric API 0.141.6 and the MCreator
+2026.3 patch line (verified with build 49611).
 
 ## 2. Environment
 
@@ -17,7 +17,7 @@ release (build 48716).
 | Fabric Loom | 1.19 (remap) |
 | Minecraft | 1.21.11 |
 | Mappings | Mojang official, named namespace |
-| MCreator API | `[202600348716, 202600399999]` |
+| MCreator API | `[202600348716, 202600344621, 2026003]` |
 | Plugin archive | `build/dist/generator-fabric-1.21.11.zip` |
 
 ## 3. Static validation
@@ -62,23 +62,30 @@ modules with `javap` during the 1.21.11 baseline work. The verification covered,
   `VillagerProfession` constructor, `WoodTypeBuilder`/`addSupportedBlock`, and the 1.21.11
   `TreeConfiguration` schema (`force_dirt` plus `dirt_provider`).
 
-The MCreator 2026.3 EAP-to-release change did not require template API edits. This release changes
-the API compatibility floor, Java target, Loom version and Gradle wrapper.
+The MCreator 2026.3 EAP-to-release change did not require template API edits. This update includes the
+2026.3 major API in `supportedversions`, which MCreator matches for every non-snapshot patch release;
+the exact release and EAP build IDs remain for snapshot compatibility.
 
-## 5. Acceptance builds
+## 5. In-application load check
 
-No new generated-project acceptance build or runtime session was run for
-`2026.3-1.0.13.30-beta`. The available automation verified resources, metadata and packaging only.
-The previous four-workspace acceptance results belong to `2026.3-1.0.12.3-beta` and its Java 21,
-Loom 1.14, Gradle 9.8.0 toolchain; they are historical evidence, not sign-off for this release.
+A packaged-plugin load check was performed on installed MCreator 2026.3.49611. The plugin loaded from
+`plugins/generator-fabric-1.21.11.zip`, the generator configuration `fabric-1.21.11/generator.yaml`
+loaded, and the existing `workspaces/test-fabric/everrose.mcreator` workspace opened under that
+generator. No error was logged for this plugin or target generator; unrelated legacy stock generators
+emitted their own load errors.
 
-Release sign-off requires a clean MCreator 2026.3 installation, one generated workspace build and the
-runtime checks in `07-RELEASE-VERIFICATION.md`.
+No new generated-project acceptance build or in-game runtime session was run for
+`2026.3-1.0.14.38-beta`. The previous four-workspace acceptance results belong to
+`2026.3-1.0.12.3-beta` and its Java 21, Loom 1.14, Gradle 9.8.0 toolchain; they are historical
+evidence, not sign-off for this release.
+
+Release sign-off requires one generated-project build and the runtime checks in
+`07-RELEASE-VERIFICATION.md`.
 
 ## 6. Runtime checks
 
-Runtime checks are pending user verification on the release toolchain. The checks below must be
-completed before the release is marked stable:
+The in-application load check above passed, but generated-project runtime checks remain pending. The
+checks below must be completed before the release is marked stable:
 
 - world creation and chunk generation complete without registry errors;
 - player variables and world/map variables persist correctly;
@@ -92,9 +99,9 @@ completed before the release is marked stable:
 | Item | Value |
 |---|---|
 | Archive | `build/dist/generator-fabric-1.21.11.zip` |
-| Size | 1,243,353 bytes |
+| Size | 1,243,361 bytes |
 | Entries | 2000 |
-| SHA-256 | `B332AE4F0EF4DB1000ACC144E612D58D12EFDC3A9E33BE1B21AF5B73A1B377BD` |
+| SHA-256 | `3116AC8D9DFA57C6CE206C58565E727F438456FC6E1A4B23FF423D5E7C9A3F80` |
 | License | CC BY-NC 4.0 |
 
 All wrapper files in the plugin and the three workspace templates use the official public Gradle

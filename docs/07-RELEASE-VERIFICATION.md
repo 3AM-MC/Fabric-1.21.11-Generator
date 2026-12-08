@@ -1,16 +1,21 @@
 # Release Verification Checklist
 
-This checklist is used to verify a packaged generator on a clean MCreator 2026.3 release (build
-48716) installation before release. Complete every section and record the result.
+This checklist is used to verify a packaged generator on a clean MCreator 2026.3 release installation
+before release. The data standard targets build 48716; the currently installed patch used for the
+load check is 2026.3.49611. Complete every section and record the result.
 
 ## 1. Installation
 
 - [ ] Close MCreator.
 - [ ] Copy `build/dist/generator-fabric-1.21.11.zip` to the MCreator `plugins` directory.
 - [ ] Start MCreator and confirm the generator appears under **Generator: Minecraft Fabric 1.21.11**.
-- [ ] Confirm the plugin reports API compatibility from `202600348716` through `202600399999`.
+- [ ] Confirm the plugin reports API compatibility with major API `2026003` for all non-snapshot
+      2026.3 patch releases, including the installed 2026.3.49611 build.
 - [ ] Create a new workspace with the generator; confirm the workspace opens without errors.
 - [ ] Confirm **Generate code** completes and the project base is copied.
+
+Observed on 2026.3.49611: the plugin loaded, `fabric-1.21.11/generator.yaml` loaded, and the existing
+`workspaces/test-fabric/everrose.mcreator` workspace opened. Generated-project checks remain pending.
 
 ## 2. Generated project
 
@@ -40,7 +45,7 @@ This checklist is used to verify a packaged generator on a clean MCreator 2026.3
 ## 4. Distribution checks
 
 - [ ] Archive contains `plugin.json`, `LICENSE`, `NOTICE.md` and the generator directories.
-- [ ] `plugin.json` version matches the release version and supports the 2026.3 release API.
+- [ ] `plugin.json` version matches the release version and includes the 2026.3 major API `2026003`.
 - [ ] Archive SHA-256 matches the release record.
 - [ ] License and attribution files are present.
 
@@ -48,9 +53,9 @@ This checklist is used to verify a packaged generator on a clean MCreator 2026.3
 
 | Item | Value |
 |---|---|
-| Release version | `2026.3-1.0.13.30-beta` |
-| Archive SHA-256 | `B332AE4F0EF4DB1000ACC144E612D58D12EFDC3A9E33BE1B21AF5B73A1B377BD` |
-| MCreator version | 2026.3.48716 |
+| Release version | `2026.3-1.0.14.38-beta` |
+| Archive SHA-256 | `3116AC8D9DFA57C6CE206C58565E727F438456FC6E1A4B23FF423D5E7C9A3F80` |
+| MCreator version | 2026.3.49611 |
 | Windows version | Windows 11 |
 | Java version | 25 |
 | Tester | |

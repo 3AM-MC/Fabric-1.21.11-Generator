@@ -15,8 +15,8 @@ identity, Java target, Loom version, Gradle wrapper and documentation were updat
 | Item | Value |
 |---|---|
 | Plugin archive | `build/dist/generator-fabric-1.21.11.zip` |
-| Version | 2026.3-1.0.13.30-beta |
-| MCreator API | `[202600348716, 202600399999]` |
+| Version | 2026.3-1.0.14.38-beta |
+| MCreator API | `[202600348716, 202600344621, 2026003]` |
 | License | CC BY-NC 4.0 |
 | Documentation | `docs/` |
 | Changelog | `CHANGELOG.md` |
@@ -35,6 +35,7 @@ identity, Java target, Loom version, Gradle wrapper and documentation were updat
 | Component | Version |
 |---|---|
 | MCreator | 2026.3.48716 |
+| MCreator verification build | 2026.3.49611 |
 | Minecraft | 1.21.11 |
 | Java (generated mods) | 25 |
 | Java (plugin build) | 25 |
@@ -47,8 +48,10 @@ identity, Java target, Loom version, Gradle wrapper and documentation were updat
 
 ## 5. Key changes
 
-- The supported MCreator API range now starts at release build `202600348716`; the EAP build
-  `202600344621` is no longer accepted.
+- The supported MCreator API list includes the major API `2026003`, so every non-snapshot 2026.3
+  patch release is accepted. Exact build IDs retain compatibility with the data-standard
+  2026.3.48716 release and 2026.3 EAP build `202600344621`; the installed 2026.3.49611 patch was
+  load-tested.
 - Plugin name, description, author and credits now match the data standard.
 - Generated projects target Java 25, use Fabric Loom 1.19 and require the Mixin `JAVA_25`
   compatibility level.
@@ -62,10 +65,12 @@ identity, Java target, Loom version, Gradle wrapper and documentation were updat
 - Static validation: 1677 templates, 171 YAML documents, 836 includes, 645 template references and
   1887 resources validated successfully.
 - Plugin build: `build packagePlugin` completed successfully on JDK 25 with Gradle 9.9.2.
-- Distribution: 2000 entries, valid structure, 1,243,353 bytes and SHA-256
-  `B332AE4F0EF4DB1000ACC144E612D58D12EFDC3A9E33BE1B21AF5B73A1B377BD`.
-- Runtime acceptance remains pending; no MCreator 2026.3 release application was available in the
-  workspace for an in-app test. The checklist in `07-RELEASE-VERIFICATION.md` covers that step.
+- Distribution: 2000 entries, valid structure, 1,243,361 bytes and SHA-256
+  `3116AC8D9DFA57C6CE206C58565E727F438456FC6E1A4B23FF423D5E7C9A3F80`.
+- In-application load on MCreator 2026.3.49611: the plugin and `fabric-1.21.11` generator loaded, and
+  the existing test workspace opened under the generator.
+- Generated-project build and in-game runtime acceptance remain pending. The checklist in
+  `07-RELEASE-VERIFICATION.md` covers those steps.
 
 Detailed results are in `05-TEST-REPORT.md`.
 
