@@ -142,6 +142,9 @@ public class ${name}Screen extends AbstractContainerScreen<${name}Menu> implemen
 
 		super.render(guiGraphics, mouseX, mouseY, partialTicks);
 
+		this.renderTooltip(guiGraphics, mouseX, mouseY);
+
+
 		<#list textFields as component>
 		${component.getName()}.renderWidget(guiGraphics, mouseX, mouseY, partialTicks);
 		</#list>
