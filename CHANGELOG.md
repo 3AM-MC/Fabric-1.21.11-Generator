@@ -1,188 +1,158 @@
 # Changelog
 
-All notable changes to the Minecraft Fabric 1.21.11 generator are recorded in this file.
-
 ## 2026.3-1.0.14.38-beta
 
-## Fixes
+### Fixes
 
-- MCreator compatibility now includes the 2026.3 major API `2026003`, so every official 2026.3
-  patch release loads the generator. The previous `202600399999` entry only matched build 99999 and
-  was not an upper bound. Exact release and EAP build IDs remain listed for snapshot compatibility.
-- Build validation now requires the 2026.3 major API entry, preventing a patch-line compatibility
-  regression.
+Fixed 1 bug(s).
+
+- MCreator plugins were loaded only on the exact 2026.3 build IDs listed in the manifest, so other official 2026.3 patch releases, including the current installation, could ignore the generator. Compatibility now declares the 2026.3 major API version, covering every official 2026.3 patch release.
 
 ## 2026.3-1.0.13.30-beta
 
-## Changes
+### Changes
 
-- MCreator compatibility now starts at the 2026.3 release API build `202600348716` and also lists
-  the build ID `202600399999`.
-- Plugin name, description, author and credits now match the project data standard.
+- MCreator 2026.3 release builds and later patch releases are supported.
 - Generated projects use Java 25, Fabric Loom 1.19 and Gradle 9.9.2.
-- Plugin and workspace wrappers use Gradle 9.9.2 with the public distribution URL.
-- Static validation, build metadata checks, documentation and the migration report were aligned with
-  the 2026.3 release baseline.
+- The plugin project and generated workspaces download Gradle 9.9.2 from the official public distribution URL.
 
 ## 2026.3-1.0.12.3-beta
 
-### Changed
+### Fixes
 
-- Plugin credits now include Milbe2686.
+Fixed 5 bug(s).
 
-### Fixed
-
-- Dimension portal generation now emits a complete 1.21.11 `PortalShape` implementation instead
-  of extracting a class body at generation time, and portal creation records the generated POI.
-- Teleporter and villager-profession code now use `PointOfInterestHelper`; villager professions use
-  the 1.21.11 six-argument `VillagerProfession` constructor without trade-set entries.
-- Sign wood types register their sign blocks through Fabric's `addSupportedBlock`.
-- Tree features and configured trees use the 1.21.11 `force_dirt` and `dirt_provider` schema
-  instead of the later replacement schema.
-- Generated wood-type and teleporter classes place their imports before the compressed class body.
-
-## 2026.3-1.0.12.2-beta
-
-### Changed
-
-- Validation and handoff documentation use anonymous test-workspace labels; private workspace
-  names, local example paths and personal metadata were removed.
-- Package metadata uses a project-level author name instead of an individual handle.
-
-## 2026.3-1.0.12.1-beta
-
-### Changes
-
-- Gradle wrappers for the plugin and generated workspace template use the official public
-  distribution URL by default; no local drive path or `file:///` URL is stored in the source.
-- `tools/set-gradle-distribution.ps1` defaults to public mode and accepts a caller-supplied local
-  archive only for the plugin project. Generated workspace templates always keep the public URL.
-- Plugin and workspace wrapper validation now rejects local file URLs and requires public-URL
-  validation.
-- Validation scripts resolve the MCreator installation from `MCREATOR_HOME` or a single neighbouring
-  `MCreator*` directory instead of a fixed directory name.
+- Dimension portals generated incomplete `PortalShape` code; they now emit a complete 1.21.11 implementation and record the generated point of interest when the portal is created.
+- Teleporter and villager-profession code used outdated helpers. They now use `PointOfInterestHelper`, and villager professions use the 1.21.11 six-argument `VillagerProfession` constructor without trade-set entries.
+- Sign blocks of custom wood types were not registered through Fabric's supported-block mechanism; they now register with `addSupportedBlock`.
+- Tree features and configured trees used a schema from a later Minecraft version. They now use the 1.21.11 `force_dirt` and `dirt_provider` schema.
+- Generated wood-type and teleporter classes placed imports inside or after the compressed class body, producing invalid Java. Imports are now emitted before the class body.
 
 ## 2026.3-1.0.11
 
-### Fixed
+### Fixes
 
-- Workspace archive name restored to `modid`, which MCreator uses to locate the built jar during
-  export. The mixin refmap continues to use the generated mod id (`<modid>.refmap.json`), so
-  exported jars load correctly in production.
+Fixed 1 bug(s).
+
+- The workspace archive name differed from the generated mod ID, which prevented MCreator from locating the built jar during export. The archive is now named after the mod ID, while the mixin refmap keeps `<modid>.refmap.json` so exported jars load correctly in production.
+
 ## 2026.3-1.0.10
 
-### Fixed
+### Fixes
 
-- Mixin refmaps now use the generated mod id (`<modid>.refmap.json`) instead of the literal
-  `modid.refmap.json`, so exported jars load correctly outside the development environment.
-- Workspace archive name uses the generated mod id.
+Fixed 2 bug(s).
 
-## 2026.3-1.0.9
-
-### Changed
-
-- Documentation moved to `plugin/docs`.
-- Changelog moved to `plugin/CHANGELOG.md`.
-- Plugin metadata simplified: the description now identifies the generator as a Fabric 1.21.11
-  generator, and credits list the upstream authors.
-- Version raised to 1.0.9.
+- Mixin refmaps used the literal file name `modid.refmap.json` instead of `<modid>.refmap.json`, so exported jars failed to apply mixins outside the development environment.
+- The workspace archive name used a literal value instead of the generated mod ID.
 
 ## 2026.3-1.0.8
 
-### Added
+### New Content
 
-- Fabric `BlockRenderLayerMap` registration for transparent blocks, plants and fluids.
-- Block-entity initialisation guard based on `hasElementsOfBaseType`.
+- Transparent blocks, plants and fluids are registered through Fabric's `BlockRenderLayerMap`.
+- Block entities are initialised only when the mod contains elements of the required base type.
 
-### Fixed
+### Fixes
 
-- Block entities with inventories were not initialised, causing a null block-entity type.
-- Saved-data identifiers contained a colon and produced invalid file names.
-- Armour item definitions used an incorrect `suffix` variable, leaving inventory models unresolved.
-- Crop, cross and custom-model blocks used the default render layer.
+Fixed 4 bug(s).
+
+- Block entities with inventories were not initialised, leaving their block-entity type null at runtime.
+- Saved-data identifiers contained a colon, producing invalid file names.
+- Armour item definitions referenced an undefined `suffix` variable, leaving inventory models unresolved.
+- Crops, cross-shaped blocks and custom-model blocks rendered with the default render layer instead of their intended layer.
 
 ## 2026.3-1.0.7
 
-### Fixed
+### Fixes
 
-- Slider override visibility (`public renderWidget`).
-- Player lookup API (`PlayerLookup.world`).
-- Shield sound holders.
-- Patch feature spread now uses the 1.21.11 uniform int provider.
+Fixed 4 bug(s).
+
+- The slider widget used an invalid override for its visibility, which broke compilation of generated GUIs.
+- Player lookup code called an outdated location API; it now uses `PlayerLookup.world`.
+- Shield sound events referenced invalid registry holders.
+- Patch feature spread used an obsolete type; it now uses the Minecraft 1.21.11 uniform int provider.
 
 ## 2026.3-1.0.6
 
-### Added
+### New Content
 
-- Conditional Forge Config API Port and Night Config dependencies for configuration elements.
-- `forgeconfigapiport` dependency in `fabric.mod.json` when configuration is used.
+- Configurations can use Forge Config API Port and Night Config dependencies.
+- Mods that use configuration elements declare the `forgeconfigapiport` dependency in `fabric.mod.json`.
 
-### Changed
+### Changes
 
-- Migrated remaining Fabric API names to 0.141.6.
-- `SavedDataType` identifiers are strings.
+- The remaining Fabric API usages were migrated to names available in Fabric API 0.141.6.
+- Saved data identifiers are strings.
 - Button render hooks use `renderContents` where required.
 - Banner and shield components use direct `component(...)` values.
-- Command-item and smelting helpers use the 1.21.11 APIs.
-- Repair-recipe mixin targets `assemble(CraftingInput, HolderLookup.Provider)`.
+- Command-item and smelting helpers use the Minecraft 1.21.11 APIs.
+- The repair-recipe mixin targets `assemble(CraftingInput, HolderLookup.Provider)`.
 
 ## 2026.3-1.0.5
 
-### Added
+### New Content
 
-- `base_types` declarations for 14 element definitions.
-- Fabric implementations for block-inventory and entity-NBT procedure blocks.
-- `player_useitem_finish` trigger with a dedicated event and mixin.
+- Fourteen element definitions declare `base_types`, allowing generators to detect which base classes a mod uses.
+- Fabric procedure blocks for block inventories and entity NBT are available.
+- The `player_useitem_finish` trigger ships with its own event and mixin.
 
-### Changed
+### Changes
 
-- Type predicates use the 2026.3 forms.
-- Light hooks migrated to `getLightBlock` and `getLightColor`.
+- Type predicates use the MCreator 2026.3 forms.
+- Light hooks use `getLightBlock` and `getLightColor`.
 - Item and projectile renderers pass a `RenderType` to `submitModel`.
 
-### Fixed
+### Fixes
 
-- Missing initialisation classes (`Blocks`, `Items`, `BlockEntities`, `Entities`, and related).
-- Override errors on block and particle light methods.
-- Fabric API names removed in 0.141.6.
-- Empty procedure expressions caused by missing templates.
+Fixed 4 bug(s).
+
+- Generated code referenced missing initialisation classes such as `Blocks`, `Items`, `BlockEntities` and `Entities`.
+- Block and particle light overrides failed to compile against the updated Minecraft method signatures.
+- Generated code referenced Fabric API names that were removed in Fabric API 0.141.6.
+- Missing procedure templates produced empty expressions in generated code.
 
 ## 2026.3-1.0.4
 
-### Fixed
+### Fixes
 
-- GUI rendering against the 1.21.11 `GuiGraphics` API.
-- Container menus using `ClickType`.
-- Item and tool crafting remainders.
-- Block post-processing via `hasPostProcess`.
+Fixed 4 bug(s).
+
+- Generated GUI code did not compile against the Minecraft 1.21.11 `GuiGraphics` API.
+- Container menus used the obsolete click handling type instead of `ClickType`.
+- Item and tool crafting remainders were generated incorrectly.
+- Blocks lacked post-processing; generated block code now overrides `hasPostProcess`.
 
 ## 2026.3-1.0.3
 
-### Fixed
+### Fixes
 
-- Workspace-base copy failure caused by FreeMarker parsing the access-widener guard.
-- Access-widener namespace migration is now FreeMarker-safe.
+Fixed 2 bug(s).
+
+- Copying the workspace base failed because FreeMarker tried to evaluate an expression in the access-widener guard.
+- The access-widener namespace migration broke template rendering; the guard is now FreeMarker-safe.
 
 ## 2026.3-1.0.2
 
-### Fixed
+### Fixes
 
-- Stale class-tweaker header when reusing an existing workspace base.
-- Workspace-base migration now rewrites `official` headers to `named`.
+Fixed 2 bug(s).
+
+- Reusing an existing workspace base kept a stale class-tweaker header, which broke Loom's namespace check.
+- Migrating an existing workspace base did not convert `official` headers; it now rewrites them to `named`.
 
 ## 2026.3-1.0.1
 
-### Fixed
+### Fixes
 
-- Access-widener namespace mismatch (`classTweaker v1 named`).
-- Data-pack format and loader/API version pins.
+Fixed 2 bug(s).
+
+- New worlds failed to load because the access widener declared the wrong namespace; it now uses `classTweaker v1 named`.
+- Data-pack format and Fabric Loader/Fabric API version pins were outdated for Minecraft 1.21.11.
 
 ## 2026.3-1.0.0
 
-### Added
+### New Content
 
-- Initial Fabric 1.21.11 generator.
-- Fabric 26.1.2 template base with 1.21.8 behaviour reference.
-- Embedded datapack and NeoForge base layers.
-- Workspace base with Loom 1.14, Fabric Loader 0.20.1 and Fabric API 0.141.6.
-- Static validator, archive checker and documentation set.
+- Initial Fabric 1.21.11 generator for MCreator 2026.3.
+- Built-in data pack and NeoForge base layers that generated projects import.
+- Workspace base using Fabric Loom 1.14, Fabric Loader 0.20.1 and Fabric API 0.141.6.

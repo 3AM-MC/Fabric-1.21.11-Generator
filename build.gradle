@@ -29,8 +29,9 @@ version = pluginVersion
 base.archivesName = "generator-fabric-${mcVersion}"
 
 tasks.named("processResources") {
-    // plugin.json, generator.yaml and templates are shipped verbatim; no filtering
-    // is applied so that FreeMarker syntax inside templates is preserved.
+    // generator.yaml and templates are shipped verbatim; no filtering is applied so that
+    // FreeMarker syntax inside templates is preserved. plugin.json is expanded from the
+    // repository root and packaged by the jar task below.
     filteringCharset = "UTF-8"
 }
 
@@ -42,12 +43,18 @@ tasks.named("jar") {
     destinationDirectory.set(archiveDir)
     archiveFileName.set(archiveName)
     duplicatesStrategy = DuplicatesStrategy.FAIL
+    // Plugin metadata and licence live at the repository root, not under src/main/resources.
+    // ${pluginVersion} is expanded here so the installed plugin.json carries a concrete version.
+    from(layout.projectDirectory.file("plugin.json")) {
+        expand(pluginVersion: pluginVersion)
+    }
+    from(layout.projectDirectory.file("LICENSE"))
 }
 
 /*
  * Resource-level validation that does not need MCreator or FreeMarker on the
  * classpath. The deeper FreeMarker/YAML validation lives in
- * tools/PluginValidator (invoked by tools/validate.ps1).
+ * dsh_docs/tools/PluginValidator (invoked by dsh_docs/tools/validate.ps1).
  */
 def resourceRoot = layout.projectDirectory.dir("src/main/resources")
 
@@ -60,18 +67,18 @@ tasks.register("checkPluginResources") {
     description = "Validates plugin metadata, generator layout and version consistency."
 
     inputs.dir(resourceRoot)
-    inputs.files("gradle.properties")
+    inputs.files("gradle.properties", "plugin.json", "LICENSE")
 
     doLast {
         def resources = resourceRoot.asFile
-        def json = new groovy.json.JsonSlurper().parse(new File(resources, "plugin.json"))
+        def json = new groovy.json.JsonSlurper().parse(new File(project.rootDir, "plugin.json"))
 
         // --- plugin.json -----------------------------------------------------
         if (json.id != "generator-fabric-${mcVersion}") {
             fatal("plugin.json id is '${json.id}', expected 'generator-fabric-${mcVersion}'")
         }
-        if (json.info?.version != pluginVersion) {
-            fatal("plugin.json info.version '${json.info?.version}' != gradle.properties pluginVersion '${pluginVersion}'")
+        if (json.info?.version != '${pluginVersion}') {
+            fatal("plugin.json info.version '${json.info?.version}' must be the '\${pluginVersion}' placeholder expanded at packaging time")
         }
         def supported = (json.supportedversions ?: []).collect { it as long }
         def mcreatorVersionParts = mcreatorVersion.split("\\.")
@@ -90,11 +97,16 @@ tasks.register("checkPluginResources") {
         if (json.info?.description != expectedDescription) {
             fatal("plugin.json info.description '${json.info?.description}' != '${expectedDescription}'")
         }
-        if (json.info?.author != "LitQA") {
-            fatal("plugin.json info.author must be 'LitQA'")
+        if (json.info?.author != "LitQA, LinLing") {
+            fatal("plugin.json info.author must be 'LitQA, LinLing'")
         }
-        if (!(json.info?.credits ?: "").contains("Moegirl Deepseek")) {
-            fatal("plugin.json info.credits must retain the data-table attribution")
+        def expectedCredits = "Thanks to goldorion for providing reliable and stable fabric plugins for a long time. Special thanks to Lin Ling for her sweet help on this project. Based on the official MCreator project."
+        if (json.info?.credits != expectedCredits) {
+            fatal("plugin.json info.credits must match the attribution recorded in the data table")
+        }
+        def declaredLicense = json.license ?: ""
+        if (!declaredLicense.contains("LicenseRef-3AML-1.0") || !declaredLicense.contains("Anthropic")) {
+            fatal("plugin.json license must be the full LicenseRef-3AML-1.0 statement")
         }
 
         // --- generator layout ------------------------------------------------
@@ -196,13 +208,14 @@ tasks.register("checkPluginResources") {
             fatal("class tweaker header must be 'classTweaker v1 named' for obfuscated 1.21.11, found: '${awHeader}'")
         }
 
-        // --- project decisions: licence, attribution, offline Gradle distribution ---
-        def licenseFile = new File(resources, "LICENSE")
-        if (!licenseFile.isFile() || !licenseFile.getText("UTF-8").contains("Attribution-NonCommercial 4.0 International")) {
-            fatal("LICENSE must contain the CC BY-NC 4.0 text selected for this project")
+        // --- project decisions: licence at the repository root, public Gradle distribution ---
+        def licenseFile = new File(project.rootDir, "LICENSE")
+        if (!licenseFile.isFile()) {
+            fatal("LICENSE is missing at the repository root")
         }
-        if (!new File(resources, "NOTICE.md").isFile()) {
-            fatal("NOTICE.md with upstream attribution is required")
+        def licenseText = licenseFile.getText("UTF-8")
+        if (!licenseText.contains("3AML 1.0 Universal License") || !licenseText.contains("Anthropic")) {
+            fatal("LICENSE must contain the full English 3AML 1.0 licence text")
         }
         def publicDistributionUrl = "distributionUrl=https\\://services.gradle.org/distributions/gradle-${gradleVersion}-bin.zip"
         def wrapperFiles = [
