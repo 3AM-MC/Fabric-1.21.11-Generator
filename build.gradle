@@ -35,11 +35,17 @@ tasks.named("processResources") {
     filteringCharset = "UTF-8"
 }
 
+def resourceRoot = layout.projectDirectory.dir("src/main/resources")
+
 // The installable plugin archive is written to build/dist so that a Gradle "build/" clean and
 // IDE previews of build/libs cannot interfere with it.
 def archiveDir = layout.buildDirectory.dir("dist")
 
-tasks.named("jar") {
+// MCreator plugins are plain ZIP archives: metadata, licence and generator definitions at the
+// root. A dedicated Zip task keeps the Java jar manifest (META-INF/) out of the distributable.
+tasks.register("buildPlugin", Zip) {
+    group = "mcreator_plugins"
+    description = "Packages the installable generator archive into build/dist."
     destinationDirectory.set(archiveDir)
     archiveFileName.set(archiveName)
     duplicatesStrategy = DuplicatesStrategy.FAIL
@@ -49,6 +55,18 @@ tasks.named("jar") {
         expand(pluginVersion: pluginVersion)
     }
     from(layout.projectDirectory.file("LICENSE"))
+    from(resourceRoot) {
+        exclude "plugin.json", "LICENSE", "NOTICE.md"
+    }
+}
+
+// The resources are consumed straight from src/main/resources; the Java jar is not shipped.
+tasks.named("jar") {
+    enabled = false
+}
+
+tasks.named("assemble") {
+    dependsOn("buildPlugin")
 }
 
 /*
@@ -56,7 +74,6 @@ tasks.named("jar") {
  * classpath. The deeper FreeMarker/YAML validation lives in
  * dsh_docs/tools/PluginValidator (invoked by dsh_docs/tools/validate.ps1).
  */
-def resourceRoot = layout.projectDirectory.dir("src/main/resources")
 
 def fatal = { String message ->
     throw new GradleException("Generator resource validation failed: " + message)
