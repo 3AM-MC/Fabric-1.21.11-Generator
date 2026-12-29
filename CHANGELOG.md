@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.3-1.0.15.1964-beta
+
+### Changes
+
+- Generated projects use Fabric API 0.141.7+1.21.11.
+- The plugin project and generated projects build with Gradle 9.9.3.
+- The plugin is distributed under the custom 3AML 1.0 licence; the full licence text ships beside the plugin metadata.
+
 ## 2026.3-1.0.14.38-beta
 
 ### Fixes
