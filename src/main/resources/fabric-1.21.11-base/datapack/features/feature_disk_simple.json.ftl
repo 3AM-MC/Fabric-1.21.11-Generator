@@ -3,5 +3,8 @@
   "radius": ${input$radius},
   "half_height": ${field$half_height},
   "target": ${input$target},
-  "state_provider": ${mappedBlockToBlockStateProvider(input$block)}
+  "state_provider": {
+    "fallback": ${mappedBlockToBlockStateProvider(input$block)},
+    "rules": []
+  }
 }

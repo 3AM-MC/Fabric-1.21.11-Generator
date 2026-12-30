@@ -37,29 +37,49 @@ public abstract class EnchantmentMenuMixin {
 
 	@Unique private final EnchantmentMenu self = (EnchantmentMenu) (Object) this;
 
-	@Inject(method = "slotsChanged(Lnet/minecraft/world/Container;)V", at = @At(value = "TAIL"))
+		@Inject(method = "slotsChanged(Lnet/minecraft/world/Container;)V", at = @At(value = "TAIL"))
 	public void slotsChangedInject(Container container, CallbackInfo ci) {
-		${mcc.getCodeFor("net.minecraft.world.inventory.EnchantmentMenu", 115, 127)
-				.replace("this.costs", "self.costs")
-				.replace("this.enchantClue", "self.enchantClue")
-				.replace("this.levelClue", "self.levelClue")
-				.replace("IdMap<Holder<Holder<Enchantment>>> holders", "IdMap<Holder<Enchantment>> holders")
-				.replace("this.", "")}
+		if (container == this.enchantSlots) {
+			ItemStack itemStack = container.getItem(0);
+			if (!itemStack.isEmpty() && itemStack.isEnchantable()) {
+				this.access.execute((level, blockPos) -> {
+					IdMap<Holder<Enchantment>> idMap = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).asHolderIdMap();
+					int i = 0;
 
-		for (BlockPos blockPos2 : EnchantingTableBlock.BOOKSHELF_OFFSETS) {
-			Block block = level.getBlockState(pos.offset(blockPos2)).getBlock();
-			if (EnchantingTableBlock.isValidBookShelf(level, pos, blockPos2))
-				bookcases++;
-			else if (VALUES.containsKey(block))
-				bookcases += VALUES.get(block);
+					for (BlockPos blockPos2 : EnchantingTableBlock.BOOKSHELF_OFFSETS) {
+						Block block = level.getBlockState(blockPos.offset(blockPos2)).getBlock();
+						if (EnchantingTableBlock.isValidBookShelf(level, blockPos, blockPos2))
+							i++;
+						else if (VALUES.containsKey(block))
+							i += VALUES.get(block);
+					}
+
+					this.random.setSeed((long) this.enchantmentSeed.get());
+
+					for (int j = 0; j < 3; ++j) {
+						self.costs[j] = EnchantmentHelper.getEnchantmentCost(this.random, j, i, itemStack);
+						self.enchantClue[j] = -1;
+						self.levelClue[j] = -1;
+						if (self.costs[j] < j + 1) {
+							self.costs[j] = 0;
+						}
+					}
+
+					for (int j = 0; j < 3; ++j) {
+						if (self.costs[j] > 0) {
+							List<EnchantmentInstance> list = self.getEnchantmentList(level.registryAccess(), itemStack, j, self.costs[j]);
+							if (list != null && !list.isEmpty()) {
+								EnchantmentInstance enchantmentInstance = list.get(this.random.nextInt(list.size()));
+								self.enchantClue[j] = idMap.getId(enchantmentInstance.enchantment());
+								self.levelClue[j] = enchantmentInstance.level();
+							}
+						}
+					}
+
+					self.broadcastChanges();
+				});
+			}
 		}
-
-		${mcc.getCodeFor("net.minecraft.world.inventory.EnchantmentMenu", 132, 150).replace("this.getEnchantmentList", "self.getEnchantmentList")
-				.replace("this.costs", "self.costs")
-				.replace("this.enchantClue", "self.enchantClue")
-				.replace("this.levelClue", "self.levelClue")
-				.replace("this.broadcastChanges()", "self.broadcastChanges()")
-				.replace("this.", "")}
 	}
 
 }
