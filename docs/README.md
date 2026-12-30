@@ -67,8 +67,20 @@ This project is licensed under the custom LicenseRef-3AML-1.0 license, which is 
 
 The full license text is in [LICENSE](../LICENSE) at the repository root (the English text of the 3AML 1.0 Universal License).
 
-### File-level licensing
+### Copyright and file-level licensing
 
-LicenseRef-3AML-1.0 is the default license of this repository: every file that does not carry an explicit GNU General Public License notice is provided under LicenseRef-3AML-1.0. Files that retain an explicit GNU General Public License version 3 (or any later version) notice in their header remain under GPL-3.0-or-later as that notice states; these are unmodified upstream generator definitions. Files that have been modified for this project are under LicenseRef-3AML-1.0 and carry no GPL notice. The 3AML text in [LICENSE](../LICENSE) does not replace or alter the headers of files that still carry the GPL notice.
+LicenseRef-3AML-1.0 is the default license of this repository: a file that carries no third-party copyright or license notice is Copyright (c) 2026 3AM and is provided under LicenseRef-3AML-1.0. The notice kept in a file's own header takes precedence for that file. In detail:
 
-Generator definitions were informed by the [Fabric-Generator-MCreator](https://github.com/Goldorion/Fabric-Generator-MCreator) project and the MCreator 2026.3 NeoForge generator; credit to goldorion, the MCreator project and upstream contributors is recorded in the `info.credits` field of `plugin.json`.
+| Files | Copyright notice | License |
+| --- | --- | --- |
+| Generator definitions, templates, mappings, build files, metadata and documentation written for this project, and every other file without a third-party notice | Copyright (c) 2026 3AM | LicenseRef-3AML-1.0 |
+| Source templates modified after the initial import of the upstream generators, including files changed by community contributions | Copyright (c) 2026 3AM; these files keep no GPL notice and no upstream copyright notice | LicenseRef-3AML-1.0 |
+| Unmodified upstream generator templates that keep an explicit GNU GPL notice in their header | The original notices in each header, by Pylo, Pylo and opensource contributors, and Goldorion and opensource contributors (years as written in each file) | GNU General Public License, version 3 or (at your option) any later version, as stated in each header |
+| The unmodified `packloader` NeoForge metadata file `neoforge.mods.toml` inside the data-pack workspace base | No copyright header; the file names Pylo as author | `GPL-3.0`, as declared by its `license` field |
+| The Gradle Wrapper scripts `gradlew` and `gradlew.bat` in the repository root and in the workspace bases | Copyright (c) 2015 the original authors, as written in each script | Apache License 2.0, as written in each script |
+
+The 3AML text in [LICENSE](../LICENSE) does not replace or alter the headers of files that still carry another license. The GPL-licensed templates are distributed in the hope that they will be useful, without any warranty, as their headers state.
+
+### Acknowledgements
+
+Generator definitions were informed by the [Fabric-Generator-MCreator](https://github.com/Goldorion/Fabric-Generator-MCreator) project and the MCreator 2026.3 NeoForge generator; thanks go to goldorion, the MCreator project and the upstream contributors. This credit is also recorded in the `info.credits` field of `plugin.json`.

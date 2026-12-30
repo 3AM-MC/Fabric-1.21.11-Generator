@@ -5,7 +5,18 @@
 ### Changes
 
 - File-level licensing is now explicit. Files without a GPL notice are under LicenseRef-3AML-1.0 by default; the 16 source templates modified after the initial import, including changes merged from community contributions, are under LicenseRef-3AML-1.0 and carry no GPL notice. Unmodified upstream templates that retain an explicit GNU GPLv3 notice in their header stay under GPL-3.0-or-later as that notice states.
-- Source documentation is in English and describes the per-file licensing.
+
+### Fixes
+
+Fixed 7 bug(s).
+
+- Projects using an item extension with a composting chance failed to compile.
+- The generated code for the entity-is-tagged-in procedure did not compile.
+- Generated simple disk features wrote the block state provider in a format the game rejected when loading the data pack.
+- Item tooltips were not shown on custom GUI screens.
+- Projects with boss entities failed to compile.
+- World generation for features, blocks and plants with generation conditions was registered incorrectly, so the affected content could be missing from generated worlds.
+- Projects that included the enchanting table mixin could fail during code generation when MCreator's decompiled game sources were not available.
 
 ## 2026.3-1.0.15.1965-beta
 
