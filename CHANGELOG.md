@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.3-1.0.16.1989-beta
+
+### Changes
+
+- File-level licensing is now explicit. Files without a GPL notice are under LicenseRef-3AML-1.0 by default; the 16 source templates modified after the initial import, including changes merged from community contributions, are under LicenseRef-3AML-1.0 and carry no GPL notice. Unmodified upstream templates that retain an explicit GNU GPLv3 notice in their header stay under GPL-3.0-or-later as that notice states.
+- Source documentation is in English and describes the per-file licensing.
+
 ## 2026.3-1.0.15.1965-beta
 
 ### Changes
